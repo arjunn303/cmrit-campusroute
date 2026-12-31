@@ -8,7 +8,7 @@ web = root / 'web'
 campus, model = load()
 data = json.dumps(dict(**campus, rows=model['rows'])).replace('<', r'\u003c')
 app = (web/'app.js').read_text('utf8')
-app = app[:app.index('async function get(')] + app[app.index('function draw('):]
+app = app[:app.index('async function get(')] + app[app.index('// BEGIN SHARED UI'):]
 app = app.replace('Start app.py and open the address printed in the terminal.', 'Reload the page.')
 script = 'const dataset = ' + data + ';\n' + (web/'offline.js').read_text('utf8') + '\n' + app
 html = (web/'index.html').read_text('utf8')

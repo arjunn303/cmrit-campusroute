@@ -10,13 +10,13 @@ const errors = heldOut.map(([,x,y])=>intercept+slope*x-y);
 dataset.model = {slope,intercept,rows:dataset.rows,mae:avg(errors.map(Math.abs)),
                  rmse:Math.sqrt(avg(errors.map(x=>x*x)))};
 
-function findRoute(start,goal,people,closed){
+function findRoute(start,goal,people,closed,measured=null){
     const graph = Object.fromEntries(Object.keys(dataset.places).map(id=>[id,[]]));
     let minimum = Infinity;
     dataset.paths.forEach(([a,b,seconds],i)=>{
         if(closed.includes(i)) return;
         if(dataset.busy_path.includes(a) && dataset.busy_path.includes(b))
-            seconds = intercept + slope*people;
+            seconds = measured ?? (intercept + slope*people);
         minimum = Math.min(seconds,minimum);
         graph[a].push([b,seconds]);
         graph[b].push([a,seconds]);
@@ -64,5 +64,5 @@ function findRoute(start,goal,people,closed){
 async function get(url){
     if(url==='/api/campus') return dataset;
     const q=new URLSearchParams(url.split('?')[1]);
-    return findRoute(q.get('start'),q.get('goal'),Number(q.get('people')),q.getAll('closed').map(Number));
+    return findRoute(q.get('start'),q.get('goal'),Number(q.get('people')),q.getAll('closed').map(Number),q.has('seconds')?Number(q.get('seconds')):null);
 }

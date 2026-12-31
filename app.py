@@ -22,6 +22,13 @@ def route(query):
     if not 0 <= count <= 30 or not closed.issubset(range(len(CAMPUS["paths"]))):
         raise ValueError
     graph = graph_for(CAMPUS, MODEL, count, closed)
+    if "seconds" in params:
+        measured = float(params["seconds"][0])
+        if not 1 <= measured <= 3600:
+            raise ValueError
+        a, b = CAMPUS["busy_path"]
+        if b in graph[a]:
+            graph[a][b] = graph[b][a] = measured
     if start not in graph or goal not in graph:
         raise ValueError
     return solve(graph, start, goal)
