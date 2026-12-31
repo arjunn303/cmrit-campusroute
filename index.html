@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusRoute | CMRIT Bengaluru</title>
+<style>*{box-sizing:border-box}
+body{margin:0;background:#f3f5f1;color:#182f2b;font:15px/1.5 system-ui,sans-serif}
+header,.title,header div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:17px max(4%,(100% - 1240px)/2);background:#113e36;color:white}
+header b{font-size:21px;letter-spacing:-.6px}header span{background:#d3f593;color:#123d32;padding:1px 7px;border-radius:8px}
+small{font-size:13px;font-weight:600}header small{color:#c5ded5}
+main{width:92%;max-width:1240px;margin:24px auto}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px;margin:0}
+h2{font-size:20px;margin:0;letter-spacing:-.6px}
+section small{background:#fff1d8;color:#874a0a;border-radius:20px;padding:4px 10px}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+aside,section,.lower details{background:white;border-radius:18px;padding:22px;border:1px solid #dbe2dc}
+label,summary{font-weight:650}
+select,button{border:1px solid #cbd9d2;background:#fff;color:#0c5849;border-radius:9px;padding:9px 13px;cursor:pointer;font:600 14px system-ui}
+select{width:100%;padding:12px;margin:9px 0;color:#173b33;font-size:16px}
+button:hover,button.active{background:#144f42;color:white}
+hr{border:0;border-top:1px solid #dde4dd;margin:22px 0}
+#count{font-size:24px}input{accent-color:#007661}
+input[type=range]{width:100%;margin:14px 0 18px}
+p,footer{color:#526760;font-size:14px;margin:9px 0 15px}
+#error{color:#9f2944}summary{cursor:pointer}
+#closures label{display:block;font-size:13px;font-weight:500;margin:10px 0}
+.map{background:#eaf1e9;margin-top:14px;border-radius:12px;overflow:auto}
+svg{display:block;width:100%;min-width:640px}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{border-radius:13px;background:#e1f4eb;padding:14px;color:#045444}
+article+article{background:#fff2df;color:#854609}
+article b{display:block;font-size:24px;margin-bottom:5px}
+#results>strong{grid-column:1/-1}
+.lower{margin:18px 0;grid-template-columns:1fr 1fr}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid #e1e6e1;padding:6px;text-align:left}
+a{color:#006554}
+@media(max-width:840px){.grid{grid-template-columns:1fr}header div small{display:none}section,aside,.lower details{padding:14px;min-width:0}#results{grid-template-columns:1fr}button{padding:8px}section small{font-size:11px}h2{font-size:17px}}
+</style></head>
+<body>
+<header><div><b><span>↗</span> CampusRoute</b><small>CMRIT &nbsp; / &nbsp; Bengaluru</small></div><small>BEC515A · ISMLA</small></header>
+<main>
+<div class="title"><h1>Plan a campus walk</h1><button id="reset">Reset demo</button></div>
+<p id="error" role="alert"></p>
+<div class="grid">
+<aside>
+<label for="start">From</label><select id="start"></select>
+<div class="title"><label for="goal">To</label><button id="swap">⇅ Swap</button></div><select id="goal"></select>
+<hr>
+<div class="title"><label for="people">Crowd count</label><strong id="count">25</strong></div>
+<p id="busy"></p>
+<input type="range" id="people" min="0" max="30" value="25">
+<div class="title"><button id="quiet">Quiet · 5</button><button id="lunch">Lunch · 25</button></div>
+<hr><details><summary id="closureTitle">Close walkways</summary>
+<div id="closures"></div></details>
+</aside>
+<section>
+<div class="title"><h2>Campus schematic</h2><small>Simulated walks</small></div>
+<div class="map"><svg viewBox="0 0 1010 565" role="img" aria-label="Schematic campus routes with main gate on the right">
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#cfdad2"/></pattern></defs>
+<rect width="1010" height="565" fill="url(#dots)"/>
+<path d="M32 58 L964 110 V216 H598 V536 H32Z" fill="#f9f8ee" stroke="#cfd6c9" stroke-width="3"/>
+<g fill="#dedfd6" stroke="#c9cec2" stroke-width="2">
+<path d="M370 110H774V147H370Z M550 192H581V509H550Z M246 501H493V526H246Z"/>
+<rect x="49" y="200" width="53" height="218" rx="9"/></g>
+<g stroke="#fff" stroke-width="3"><rect x="142" y="217" width="183" height="202" rx="12" fill="#d0e8bf"/>
+<path d="M142 318H325 M195 217V252H272V217 M195 419V384H272V419" fill="none"/>
+<circle cx="233" cy="318" r="28" fill="none"/></g>
+<g id="roads"></g><g id="nodes"></g>
+<g transform="translate(657 330)" font-size="18" fill="#425953">
+<text font-weight="700">Route key</text>
+<path d="M0 34h43" stroke="#007661" stroke-width="8"/><text x="58" y="40">A* · Fastest</text>
+<path d="M0 70h43" stroke="#c86b19" stroke-width="5" stroke-dasharray="7 4"/><text x="58" y="76">BFS · Fewest links</text>
+<path d="M0 106h43" stroke="#b43246" stroke-width="5" stroke-dasharray="3 5"/><text x="58" y="112">Closed</text>
+</g></svg></div>
+<p>Approximate layout · Entrances and paths are unverified. For classroom use only.</p>
+<div id="results" aria-live="polite"></div>
+</section></div>
+<div class="grid lower">
+<details><summary>Walking-time model</summary><div id="model"></div></details>
+<details><summary>A* search trace</summary><p>Each row shows a location removed from the priority queue for expansion. Times are in seconds.</p><div id="trace"></div></details>
+</div>
+<footer>Reference &nbsp; <a href="https://www.cmrit.ac.in/wp-content/uploads/2021/10/NAAC-volume-1-SSR-1.pdf#page=261">CMRIT campus layout, p. 251</a> · Independent student prototype</footer>
+</main><script>const dataset = {"places": {"gate": ["Main Gate", 926, 170], "admin": ["Admin", 715, 170], "science": ["Basic Science", 525, 170], "library": ["Central Library", 405, 170], "canteen": ["Canteen", 525, 320], "ece": ["ECE Lab", 525, 482], "dwani": ["Dwani", 405, 320], "mech": ["Mechanical", 330, 482], "field": ["Football Ground", 208, 320], "hostel": ["Hostels", 80, 170], "court": ["Sports Court", 80, 482]}, "paths": [["gate", "admin", 78], ["admin", "science", 54], ["science", "library", 29], ["science", "canteen", 32], ["canteen", "ece", 38], ["library", "dwani", 31], ["dwani", "ece", 47], ["dwani", "canteen", 30], ["library", "hostel", 82], ["hostel", "court", 80], ["court", "mech", 56], ["mech", "ece", 41], ["mech", "dwani", 45], ["field", "dwani", 42], ["field", "court", 45], ["hostel", "field", 46]], "busy_path": ["canteen", "ece"], "rows": [["train", 0, 38.0], ["train", 3, 45.0], ["train", 6, 49.0], ["train", 9, 57.0], ["train", 12, 60.0], ["train", 15, 70.0], ["train", 18, 72.0], ["train", 21, 81.0], ["train", 24, 85.0], ["train", 27, 93.0], ["train", 30, 98.0], ["test", 4, 48.0], ["test", 10, 55.0], ["test", 17, 73.0], ["test", 23, 82.0], ["test", 29, 98.0]]};
+// Browser implementation for static hosting, checked against routing.py.
+const training = dataset.rows.filter(row => row[0] === 'train');
+const heldOut = dataset.rows.filter(row => row[0] === 'test');
+const avg = xs => xs.reduce((a,b)=>a+b,0)/xs.length;
+const mx = avg(training.map(r=>r[1])), my = avg(training.map(r=>r[2]));
+const slope = avg(training.map(([,x,y])=>(x-mx)*(y-my))) /
+              avg(training.map(([,x])=>(x-mx)**2));
+const intercept = my - slope*mx;
+const errors = heldOut.map(([,x,y])=>intercept+slope*x-y);
+dataset.model = {slope,intercept,rows:dataset.rows,mae:avg(errors.map(Math.abs)),
+                 rmse:Math.sqrt(avg(errors.map(x=>x*x)))};
+
+function findRoute(start,goal,people,closed){
+    const graph = Object.fromEntries(Object.keys(dataset.places).map(id=>[id,[]]));
+    let minimum = Infinity;
+    dataset.paths.forEach(([a,b,seconds],i)=>{
+        if(closed.includes(i)) return;
+        if(dataset.busy_path.includes(a) && dataset.busy_path.includes(b))
+            seconds = intercept + slope*people;
+        minimum = Math.min(seconds,minimum);
+        graph[a].push([b,seconds]);
+        graph[b].push([a,seconds]);
+    });
+    if(!isFinite(minimum)) minimum=0;
+    function bfs(root){
+        const queue=[root], depth={[root]:0}, parent={};
+        for(const u of queue) for(const [v] of graph[u]){
+            if(v in depth) continue;
+            depth[v]=depth[u]+1;
+            parent[v]=u;
+            queue.push(v);
+        }
+        return {depth,parent};
+    }
+    function result(parent){
+        const path=[goal],legs=[];
+        while(path[0]!==start){
+            const v=path[0], u=parent[v];
+            legs.unshift(graph[u].find(([node])=>node===v)[1]);
+            path.unshift(u);
+        }
+        return {path,legs,seconds:legs.reduce((s,w)=>s+w,0)};
+    }
+    const forward=bfs(start);
+    if(!(goal in forward.depth)) return null;
+    const {depth}=bfs(goal), h=id=>minimum*depth[id];
+    const cost={[start]:0}, parent={},trace=[],open=[[h(start),0,start]];
+    while(open.length){
+        open.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2].localeCompare(b[2]));
+        const [f,g,u]=open.shift();
+        if(g>cost[u]) continue;
+        trace.push([u,g,h(u),f]);
+        if(u===goal) return {bfs:result(forward.parent),astar:result(parent),trace};
+        for(const [v,w] of graph[u]){
+            if(g+w >= (cost[v]??Infinity)) continue;
+            cost[v]=g+w;
+            parent[v]=u;
+            open.push([g+w+h(v),g+w,v]);
+        }
+    }
+    return null;
+}
+
+async function get(url){
+    if(url==='/api/campus') return dataset;
+    const q=new URLSearchParams(url.split('?')[1]);
+    return findRoute(q.get('start'),q.get('goal'),Number(q.get('people')),q.getAll('closed').map(Number));
+}
+
+const byId = id => document.getElementById(id);
+const startInput = byId('start'), goalInput = byId('goal'), crowd = byId('people');
+let campus, revision = 0;
+const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const nameOf = id => escapeText(campus.places[id][0]);
+const duration = s => Math.floor(Math.round(s)/60)+'m '+Math.round(s)%60+'s';
+const table = (headers, rows) => '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+
+function draw(route, closed) {
+    const onPath = (path,a,b) => path.some((v,i) =>
+        (v===a && path[i+1]===b) || (v===b && path[i+1]===a));
+    const base=[], lines=[], overlay=[];
+    campus.paths.forEach(([a,b],i)=>{
+        const [,x,y]=campus.places[a], [,u,v]=campus.places[b];
+        const line = (color,width,dash='none') =>
+            `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
+        if (closed.includes(i)) {base.push(line('#b43246',5,'3 5'));return;}
+        base.push(line('#bbc8be',7));
+        if (route && onPath(route.astar.path,a,b)) lines.push(line('#007661',12));
+        if (route && onPath(route.bfs.path,a,b)) overlay.push(line('#c86b19',5,'8 6'));
+    });
+    byId('roads').innerHTML = [...base,...lines,...overlay].join('');
+    byId('nodes').innerHTML = Object.entries(campus.places).map(([id,[label,x,y]])=>{
+        const selected = [startInput.value,goalInput.value].includes(id);
+        const width = label.length*9.8+16;
+        const below = ['library','dwani','mech','court','ece'].includes(id);
+        const dy = below? 33:-24;
+        return `<g transform="translate(${x} ${y})">
+        <circle r="10" fill="${selected?'#113e36':'white'}" stroke="${selected?'#b8e879':'#38564d'}" stroke-width="4"/>
+        <rect x="${-width/2}" y="${dy-18}" width="${width}" height="25" rx="6" fill="${selected?'#113e36':'white'}"/>
+        <text text-anchor="middle" y="${dy}" font-weight="650" font-size="17" fill="${selected?'white':'#193b34'}">${nameOf(id)}</text></g>`;
+    }).join('');
+}
+
+function explainModel(){
+    const m=campus.model;
+    const prediction=x=>m.intercept+m.slope*x;
+    byId('model').innerHTML=`<p>Linear regression fits the total time on the ${campus.busy_path.map(nameOf).join(' ↔ ')} path.</p>
+    <b>${m.intercept.toFixed(2)} + (${m.slope.toFixed(2)} × ${crowd.value}) = ${prediction(+crowd.value).toFixed(1)} s</b>
+    <p>Test MAE ${m.mae.toFixed(2)} s · RMSE ${m.rmse.toFixed(2)} s. The included data is synthetic.</p>`+
+    table(['Split','People','Time (s)','Fit (s)'],m.rows.map(([s,x,y])=>[s,x,y,prediction(x).toFixed(1)]));
+}
+
+async function update(){
+    const current=++revision;
+    const closed=Array.from(document.querySelectorAll('#closures input:checked'),e=>+e.value);
+    const params=new URLSearchParams({start:startInput.value,goal:goalInput.value,people:crowd.value});
+    closed.forEach(i=>params.append('closed',i));
+    byId('count').textContent=crowd.value;
+    byId('closureTitle').textContent=closed.length?'Closed walkways ('+closed.length+')':'Close walkways';
+    byId('quiet').classList.toggle('active',+crowd.value===5);
+    byId('lunch').classList.toggle('active',+crowd.value===25);
+    explainModel();
+    try {
+        const route=await get('/api/route?'+params);
+        if (current!==revision) return;
+        byId('error').textContent='';
+        draw(route,closed);
+        if (!route){
+            byId('results').innerHTML='<strong>No route available. Reopen a walkway.</strong>';
+            byId('trace').textContent='The destination is unreachable.';
+            return;
+        }
+        const saved=route.bfs.seconds-route.astar.seconds;
+        const message=route.astar.path.length===1?'Already at your destination.':
+            saved>0.001?'A* saves '+saved.toFixed(1)+' seconds over BFS.':'Both routes take the same time.';
+        byId('results').innerHTML=[route.astar,route.bfs].map((r,i)=>
+            `<article>${i?'BFS':'A*'} · ${r.legs.length} links<b>${duration(r.seconds)}</b>${r.path.map(nameOf).join(' → ')}</article>`
+        ).join('')+'<strong>'+message+'</strong>';
+        byId('trace').innerHTML=table(['Location','g','h','f = g + h'],route.trace.map(([id,...values])=>
+            [nameOf(id),...values.map(v=>v.toFixed(1))]));
+    } catch {
+        if (current===revision) fail();
+    }
+}
+
+function fail(){
+    byId('results').innerHTML=byId('trace').innerHTML=byId('roads').innerHTML=byId('nodes').innerHTML='';
+    byId('error').textContent='Cannot load routes. Reload the page.';
+}
+
+function reset(){
+    startInput.value='gate'; goalInput.value='ece'; crowd.value=25;
+    document.querySelectorAll('#closures input').forEach(c=>c.checked=false);
+    return update();
+}
+
+async function init(){
+    campus=await get('/api/campus');
+    for(const [id,[name]] of Object.entries(campus.places)){
+        for(const select of [startInput,goalInput]) select.add(new Option(name,id));
+    }
+    byId('busy').innerHTML=campus.busy_path.map(nameOf).join(' ↔ ');
+    byId('closures').innerHTML=campus.paths.map(([a,b],i)=>
+        `<label><input type="checkbox" value="${i}"> ${nameOf(a)} ↔ ${nameOf(b)}</label>`).join('');
+    byId('closures').onchange=startInput.onchange=goalInput.onchange=crowd.oninput=update;
+    byId('swap').onclick=()=>{
+        [startInput.value,goalInput.value]=[goalInput.value,startInput.value];
+        return update();
+    };
+    byId('quiet').onclick=()=>{crowd.value=5;return update();};
+    byId('lunch').onclick=()=>{crowd.value=25;return update();};
+    byId('reset').onclick=reset;
+    await reset();
+}
+init().catch(fail);
+</script></body></html>

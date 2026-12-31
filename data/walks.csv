@@ -1,0 +1,17 @@
+split,people,total_seconds
+train,0,38
+train,3,45
+train,6,49
+train,9,57
+train,12,60
+train,15,70
+train,18,72
+train,21,81
+train,24,85
+train,27,93
+train,30,98
+test,4,48
+test,10,55
+test,17,73
+test,23,82
+test,29,98

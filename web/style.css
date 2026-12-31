@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f1;color:#182f2b;font:15px/1.5 system-ui,sans-serif}
+header,.title,header div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:17px max(4%,(100% - 1240px)/2);background:#113e36;color:white}
+header b{font-size:21px;letter-spacing:-.6px}header span{background:#d3f593;color:#123d32;padding:1px 7px;border-radius:8px}
+small{font-size:13px;font-weight:600}header small{color:#c5ded5}
+main{width:92%;max-width:1240px;margin:24px auto}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px;margin:0}
+h2{font-size:20px;margin:0;letter-spacing:-.6px}
+section small{background:#fff1d8;color:#874a0a;border-radius:20px;padding:4px 10px}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+aside,section,.lower details{background:white;border-radius:18px;padding:22px;border:1px solid #dbe2dc}
+label,summary{font-weight:650}
+select,button{border:1px solid #cbd9d2;background:#fff;color:#0c5849;border-radius:9px;padding:9px 13px;cursor:pointer;font:600 14px system-ui}
+select{width:100%;padding:12px;margin:9px 0;color:#173b33;font-size:16px}
+button:hover,button.active{background:#144f42;color:white}
+hr{border:0;border-top:1px solid #dde4dd;margin:22px 0}
+#count{font-size:24px}input{accent-color:#007661}
+input[type=range]{width:100%;margin:14px 0 18px}
+p,footer{color:#526760;font-size:14px;margin:9px 0 15px}
+#error{color:#9f2944}summary{cursor:pointer}
+#closures label{display:block;font-size:13px;font-weight:500;margin:10px 0}
+.map{background:#eaf1e9;margin-top:14px;border-radius:12px;overflow:auto}
+svg{display:block;width:100%;min-width:640px}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{border-radius:13px;background:#e1f4eb;padding:14px;color:#045444}
+article+article{background:#fff2df;color:#854609}
+article b{display:block;font-size:24px;margin-bottom:5px}
+#results>strong{grid-column:1/-1}
+.lower{margin:18px 0;grid-template-columns:1fr 1fr}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid #e1e6e1;padding:6px;text-align:left}
+a{color:#006554}
+@media(max-width:840px){.grid{grid-template-columns:1fr}header div small{display:none}section,aside,.lower details{padding:14px;min-width:0}#results{grid-template-columns:1fr}button{padding:8px}section small{font-size:11px}h2{font-size:17px}}

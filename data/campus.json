@@ -1,0 +1,34 @@
+{
+  "places": {
+    "gate": ["Main Gate", 926, 170],
+    "admin": ["Admin", 715, 170],
+    "science": ["Basic Science", 525, 170],
+    "library": ["Central Library", 405, 170],
+    "canteen": ["Canteen", 525, 320],
+    "ece": ["ECE Lab", 525, 482],
+    "dwani": ["Dwani", 405, 320],
+    "mech": ["Mechanical", 330, 482],
+    "field": ["Football Ground", 208, 320],
+    "hostel": ["Hostels", 80, 170],
+    "court": ["Sports Court", 80, 482]
+  },
+  "paths": [
+    ["gate","admin",78],
+    ["admin","science",54],
+    ["science","library",29],
+    ["science","canteen",32],
+    ["canteen","ece",38],
+    ["library","dwani",31],
+    ["dwani","ece",47],
+    ["dwani","canteen",30],
+    ["library","hostel",82],
+    ["hostel","court",80],
+    ["court","mech",56],
+    ["mech","ece",41],
+    ["mech","dwani",45],
+    ["field","dwani",42],
+    ["field","court",45],
+    ["hostel","field",46]
+  ],
+  "busy_path": ["canteen","ece"]
+}
