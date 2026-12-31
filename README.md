@@ -4,20 +4,6 @@
 
 Compare BFS and A* on an approximate CMRIT campus map. Linear regression predicts the walking time on one crowded path from simulated observations. Try **Quiet** and **Lunch** to see when the fastest route changes.
 
-## Current conditions
-
-Choose **Observe** on a phone. Count people by the canteen and enter a whole number from 0 to 30. **Use current count** runs the synthetic model for that count. Alternatively, press **Start walk** at the canteen and **Finish walk** at the ECE lab. The measured duration replaces the model estimate on that edge in both directions. A closure always wins. Other edges still use sample times.
-
-The app clears the route five minutes after recording a phone reading. Export the CSV before closing or refreshing. The log stays in the current tab. Only rows with total_seconds are timed examples. Collect independent training and test days before replacing walks.csv. No automatic retraining occurs.
-
-**Feed** polls a user-supplied trusted public HTTPS endpoint every 15 seconds. The endpoint must allow CORS for the site, return JSON directly and require no login. Its reading must describe this same walkway. Return an integer people count (0–30), observedAt in ISO 8601 with timezone, and optionally a measured seconds value (1–3600). Example shape with a placeholder timestamp:
-
-```json
-{"people": 21, "observedAt": "<current UTC ISO timestamp>", "seconds": 82}
-```
-
-Synchronise the counter clock. The app rejects future timestamps and readings aged 60 seconds or more. A failed poll keeps the previous reading only until expiry. Leaving Feed disconnects it. The site has no built-in campus feed, stores no feed credentials, and never publishes phone observations to other users. The standalone page processes readings locally. In Python mode the route request goes to the loopback server.
-
 ## Explore the demo
 
 Select a destination on the map or use the dropdowns. Compare the routes side by side, isolate either path with the A* and BFS buttons, and inspect each walking leg. Use **Algorithm lab** for the regression fit, test errors and A* expansion trace. Both views share the same inputs. On small screens the schematic rearranges landmarks for readability. All costs stay the same.

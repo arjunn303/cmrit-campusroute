@@ -6,15 +6,6 @@ from routing import fit, graph_for, solve
 
 
 class RouteTests(unittest.TestCase):
-    def test_observations(self):
-        url = "start=gate&goal=ece&people=25&seconds=42"
-        self.assertEqual(route(url)["astar"]["seconds"], 206)
-        self.assertEqual(route(url+"&closed=4")["astar"]["seconds"], 239)
-        self.assertEqual(route("start=ece&goal=canteen&people=5&seconds=65")["astar"]["seconds"], 65)
-        for value in ("0", "-1", "NaN", "inf", "3601"):
-            with self.assertRaises(ValueError):
-                route("start=gate&goal=ece&people=5&seconds="+value)
-
     def test_model(self):
         self.assertAlmostEqual(MODEL["mae"], 2)
         self.assertAlmostEqual(MODEL["slope"], 2)

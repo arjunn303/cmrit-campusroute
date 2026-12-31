@@ -7,6 +7,7 @@
 <header><nav>
 <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#076957"/><g fill="none" stroke="#dbff94" stroke-width="2.6"><path d="M11 25h11a4 4 0 0 0 0-8h-8a3.5 3.5 0 0 1 0-7h10"/><circle cx="25" cy="10" r="3" fill="#076957"/><circle cx="10" cy="25" r="3" fill="#076957"/></g></svg>CampusRoute</div>
 <div class="tabs"><button id="planner" aria-pressed="true">Route planner</button><button id="lab" aria-pressed="false">Algorithm lab</button></div>
+<a class="source" href="https://github.com/arjunn303/cmrit-campusroute" target="_blank" rel="noopener">Source code ↗</a>
 </nav></header>
 <main>
 <div class="row intro"><div><div class="eyebrow">CMRIT &nbsp; / &nbsp; BENGALURU</div><h1 id="heading">Plan your walk</h1></div><button id="reset">↺ &nbsp;Reset demo</button></div>
@@ -19,41 +20,15 @@
 <label for="goal">To</label><select id="goal"></select>
 </div>
 <hr>
-<div class="mode sources" aria-label="Data source">
-<button id="demo" aria-pressed="true">Demo</button><button id="field" aria-pressed="false">Observe</button><button id="sensor" aria-pressed="false">Feed</button>
-</div>
-<div id="demoControls">
 <div class="row"><label for="people">Canteen crowd</label><output id="count" for="people"></output></div>
 <input type="range" id="people" min="0" max="30" value="25">
 <div class="row presets"><button id="quiet">Quiet · 5</button><button id="lunch">Lunch · 25</button></div>
-</div>
-<section id="fieldControls" hidden>
-<h3>Canteen to ECE Lab</h3>
-<p>Count the people near the canteen now. Time the walk to replace the model estimate.</p>
-<label for="observed">People at departure</label>
-<input id="observed" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="0 to 30">
-<button class="wide" id="record">Use current count</button>
-<div class="row timing"><button id="timer">Start walk</button><output id="clock">0:00</output></div>
-<button id="cancelWalk" hidden>Cancel walk</button>
-<p id="fieldNote">Readings expire after 5 minutes. Export this tab’s log before leaving.</p>
-<button id="download" class="wide" disabled>Export observations</button>
-</section>
-<section id="feedControls" hidden>
-<h3>Connect a live counter</h3>
-<label for="feedUrl">HTTPS data URL</label>
-<input id="feedUrl" type="url" placeholder="https://…" autocomplete="off">
-<button class="wide" id="connect">Connect feed</button>
-<p>Reads a public JSON feed every 15 seconds. Samples expire after 60 seconds. Use a trusted CORS-enabled endpoint without credentials.</p>
-<details><summary>Feed format</summary><p>Send people (integer 0–30) and observedAt (ISO timestamp with timezone). Optional seconds gives a measured Canteen to ECE Lab walk.</p></details>
-</section>
-<p id="inputMessage" role="status"></p>
-<p id="age"></p>
 <p id="busy"></p>
 <hr><details><summary id="closureTitle">Close walkways</summary><div id="closures"></div></details>
 </aside>
 <div id="walk">
 <section class="panel mapPanel">
-<div class="row mapTitle"><div><h2>Campus map</h2><small id="statusLine">Tap a destination · Simulated</small></div><div class="mode"><button id="compare" aria-pressed="true">Compare</button><button id="fast">A*</button><button id="short">BFS</button></div></div>
+<div class="row mapTitle"><div><h2>Campus map</h2><small>Tap a destination · Simulated</small></div><div class="mode"><button id="compare" aria-pressed="true">Compare</button><button id="fast">A*</button><button id="short">BFS</button></div></div>
 <div class="map"><svg id="diagram" viewBox="0 0 1000 600" aria-label="Simulated CMRIT walkways" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <pattern id="grass" width="48" height="10" patternUnits="userSpaceOnUse"><rect width="48" height="10" fill="#aad6a3"/><rect width="24" height="10" fill="#b2dbaa"/></pattern>
@@ -87,5 +62,5 @@
 <div id="analysis" hidden><section class="panel"><h2>Walking-time model</h2><div id="model"></div></section>
 <section class="panel"><h2>A* search trace</h2><p>g is elapsed time. h is a lower bound on the remaining time, calculated from the fewest remaining links and the cheapest open link. A* expands the smallest f first.</p><div id="trace"></div></section></div>
 </div>
-<footer>Approximate campus map. Other walkways use simulated times. Verify paths before use. &nbsp; <a href="https://www.cmrit.ac.in/wp-content/uploads/2021/10/NAAC-volume-1-SSR-1.pdf#page=261">Layout reference ↗</a></footer>
+<footer>Classroom simulation · Approximate map and synthetic walking times. Paths are unverified. &nbsp; <a href="https://www.cmrit.ac.in/wp-content/uploads/2021/10/NAAC-volume-1-SSR-1.pdf#page=261">Layout reference ↗</a></footer>
 </main></body></html>
