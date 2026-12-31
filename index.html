@@ -3,85 +3,119 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CampusRoute | CMRIT Bengaluru</title>
 <style>*{box-sizing:border-box}
-body{margin:0;background:#f3f5f1;color:#182f2b;font:15px/1.5 system-ui,sans-serif}
-header,.title,header div{display:flex;justify-content:space-between;align-items:center;gap:12px}
-header{padding:17px max(4%,(100% - 1240px)/2);background:#113e36;color:white}
-header b{font-size:21px;letter-spacing:-.6px}header span{background:#d3f593;color:#123d32;padding:1px 7px;border-radius:8px}
-small{font-size:13px;font-weight:600}header small{color:#c5ded5}
-main{width:92%;max-width:1240px;margin:24px auto}
-h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px;margin:0}
-h2{font-size:20px;margin:0;letter-spacing:-.6px}
-section small{background:#fff1d8;color:#874a0a;border-radius:20px;padding:4px 10px}
-.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
-aside,section,.lower details{background:white;border-radius:18px;padding:22px;border:1px solid #dbe2dc}
-label,summary{font-weight:650}
-select,button{border:1px solid #cbd9d2;background:#fff;color:#0c5849;border-radius:9px;padding:9px 13px;cursor:pointer;font:600 14px system-ui}
-select{width:100%;padding:12px;margin:9px 0;color:#173b33;font-size:16px}
-button:hover,button.active{background:#144f42;color:white}
-hr{border:0;border-top:1px solid #dde4dd;margin:22px 0}
-#count{font-size:24px}input{accent-color:#007661}
-input[type=range]{width:100%;margin:14px 0 18px}
-p,footer{color:#526760;font-size:14px;margin:9px 0 15px}
-#error{color:#9f2944}summary{cursor:pointer}
-#closures label{display:block;font-size:13px;font-weight:500;margin:10px 0}
-.map{background:#eaf1e9;margin-top:14px;border-radius:12px;overflow:auto}
-svg{display:block;width:100%;min-width:640px}
-#results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-article{border-radius:13px;background:#e1f4eb;padding:14px;color:#045444}
-article+article{background:#fff2df;color:#854609}
-article b{display:block;font-size:24px;margin-bottom:5px}
-#results>strong{grid-column:1/-1}
-.lower{margin:18px 0;grid-template-columns:1fr 1fr}
-table{border-collapse:collapse;width:100%;font-size:14px}
-td,th{border-bottom:1px solid #e1e6e1;padding:6px;text-align:left}
-a{color:#006554}
-@media(max-width:840px){.grid{grid-template-columns:1fr}header div small{display:none}section,aside,.lower details{padding:14px;min-width:0}#results{grid-template-columns:1fr}button{padding:8px}section small{font-size:11px}h2{font-size:17px}}
+:root{--ink:#162e2d;--teal:#076957;--line:#dae3df;--muted:#526763;--amber:#ab5012}
+body{margin:0;background:#f5f7f5;color:var(--ink);font:15px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}
+main,nav{width:92%;max-width:1260px;margin:auto}
+nav,.brand,.row,.tabs,.mode,.legend,.legend span{display:flex;align-items:center}
+nav,.row{justify-content:space-between;gap:12px}
+nav{min-height:74px}
+.brand{font-size:22px;letter-spacing:-1px;font-weight:750;gap:10px}
+button,select{font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);background:white;border:1px solid var(--line);border-radius:10px;padding:11px 15px}
+button:hover{background:#eef6ef}button:focus-visible,select:focus-visible,summary:focus-visible,g[role=button]:focus-visible{outline:3px solid #2984d1;outline-offset:2px}
+.tabs,.mode{border-radius:12px;background:#eff3f1;padding:4px}
+.tabs button,.mode button{background:none;border:0;color:var(--muted);padding:9px 16px;border-radius:8px}
+.tabs [aria-pressed=true],.mode [aria-pressed=true]{background:white;box-shadow:0 1px 5px #0f38221c;color:var(--teal)}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}.source{text-decoration:none;font-size:14px}
+.intro{margin:30px 0 22px}
+.eyebrow{font-size:11px;font-weight:750;color:var(--teal);letter-spacing:1.8px}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,3.1vw,42px);letter-spacing:-1.7px;line-height:1.25}h2{font-size:20px;letter-spacing:-.6px}
+#layout{display:grid;grid-template-columns:318px minmax(0,1fr);gap:22px;align-items:start}
+.panel,article{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 3px 7px #15372a04}
+#swap{border:0;color:var(--teal);padding:8px}
+.places{margin-top:16px}
+.places label{display:block;color:var(--muted);font-size:13px;margin:13px 0 5px}
+select{width:100%;padding:14px 10px;font-size:16px}
+label,summary{font-weight:600}hr{border:none;border-top:1px solid var(--line);margin:21px 0}
+output{font-size:13px;font-weight:bold;color:var(--teal);background:#e6f5ed;border-radius:8px;padding:5px 10px}
+input{accent-color:var(--teal)}input[type=range]{width:100%;margin:17px 0;cursor:pointer}
+.presets button{flex:1;padding:10px 4px}.active{background:#eaf6f0;border-color:var(--teal);color:var(--teal)}
+p,footer{font-size:14px;color:var(--muted);margin-top:12px}
+summary{cursor:pointer}#closures label{font-size:13px;display:block;margin-top:11px}
+.mapPanel{padding:0;overflow:hidden}.mapTitle{padding:14px 20px}
+.mode button{font-size:13px;padding:7px 12px}
+.map{position:relative;background:#e5efdf;overflow:auto}
+#diagram{display:block;width:100%}
+#nodes g{cursor:pointer}#nodes g:hover rect{stroke:#076957;stroke-width:2}
+.legend{padding:14px 18px;gap:22px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.legend span:before{content:"";width:25px;border-top:4px solid #076957;margin-right:7px}
+.legend span:nth-child(2):before{border-top:3px dashed #dd7723}
+.legend span:last-child:before{border-top:3px dotted #a03951}
+#results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+article{padding:18px;color:var(--teal);border-color:#8fc6b4;background:#edf9f3}
+article+article{background:white;border-color:var(--line);color:var(--amber)}
+article b{display:block;font-size:27px;letter-spacing:-1px;margin:3px 0}
+article small{font-size:13px;font-weight:650}article div{font-size:14px;color:var(--ink)}
+#results>strong{grid-column:1/-1}#legs:empty{display:none}
+#analysis section+section{margin-top:16px}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #edf0ee}th{color:var(--muted);font-size:13px}td:last-child,th:last-child{text-align:right}
+#model b{display:block;background:#edf9f3;color:var(--teal);padding:14px;margin-top:12px;border-radius:10px}
+footer{margin:24px 0 32px}#error{color:#ab2342}#error:empty{display:none}
+@media(max-width:1000px){#layout{grid-template-columns:275px minmax(0,1fr);gap:14px}.panel:not(.mapPanel){padding:16px}.mapTitle{padding:10px}.legend{gap:10px}}
+@media(max-width:820px){#layout{display:block}aside{margin-bottom:14px}.places{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:3px 0}.places label{grid-row:1;margin:0}select{min-width:0;font-size:14px;padding:10px 4px}hr{margin:12px 0}.source{font-size:12px}nav{flex-wrap:wrap;padding:12px 0}.tabs{order:3;width:100%}.tabs button{flex:1}.intro{margin:17px 0}.mapTitle h2{font-size:17px}.mode button{padding:7px 9px}#reset{font-size:12px;padding:10px}.legend{font-size:11px;padding:12px 9px;justify-content:space-between}.legend span:before{width:14px}#results{gap:8px}article{padding:12px}article b{font-size:23px}article small,article div{font-size:12px}table{font-size:13px}}
+@media(max-width:620px){#nodes text{font-size:19px}.mapTitle small{font-size:11px}.mapTitle{gap:4px}.mode button{padding:9px 8px}}
 </style></head>
 <body>
-<header><div><b><span>↗</span> CampusRoute</b><small>CMRIT &nbsp; / &nbsp; Bengaluru</small></div><small>BEC515A · ISMLA</small></header>
+<header><nav>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#076957"/><g fill="none" stroke="#dbff94" stroke-width="2.6"><path d="M11 25h11a4 4 0 0 0 0-8h-8a3.5 3.5 0 0 1 0-7h10"/><circle cx="25" cy="10" r="3" fill="#076957"/><circle cx="10" cy="25" r="3" fill="#076957"/></g></svg>CampusRoute</div>
+<div class="tabs"><button id="planner" aria-pressed="true">Route planner</button><button id="lab" aria-pressed="false">Algorithm lab</button></div>
+<a class="source" href="https://github.com/arjunn303/cmrit-campusroute" target="_blank" rel="noopener">Source code ↗</a>
+</nav></header>
 <main>
-<div class="title"><h1>Plan a campus walk</h1><button id="reset">Reset demo</button></div>
+<div class="row intro"><div><div class="eyebrow">CMRIT &nbsp; / &nbsp; BENGALURU</div><h1 id="heading">Plan your walk</h1></div><button id="reset">↺ &nbsp;Reset demo</button></div>
 <p id="error" role="alert"></p>
-<div class="grid">
-<aside>
+<div id="layout">
+<aside class="panel">
+<div class="row"><h2>Trip details</h2><button id="swap" title="Swap start and destination">⇅ &nbsp;Swap</button></div>
+<div class="places">
 <label for="start">From</label><select id="start"></select>
-<div class="title"><label for="goal">To</label><button id="swap">⇅ Swap</button></div><select id="goal"></select>
-<hr>
-<div class="title"><label for="people">Crowd count</label><strong id="count">25</strong></div>
-<p id="busy"></p>
-<input type="range" id="people" min="0" max="30" value="25">
-<div class="title"><button id="quiet">Quiet · 5</button><button id="lunch">Lunch · 25</button></div>
-<hr><details><summary id="closureTitle">Close walkways</summary>
-<div id="closures"></div></details>
-</aside>
-<section>
-<div class="title"><h2>Campus schematic</h2><small>Simulated walks</small></div>
-<div class="map"><svg viewBox="0 0 1010 565" role="img" aria-label="Schematic campus routes with main gate on the right">
-<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#cfdad2"/></pattern></defs>
-<rect width="1010" height="565" fill="url(#dots)"/>
-<path d="M32 58 L964 110 V216 H598 V536 H32Z" fill="#f9f8ee" stroke="#cfd6c9" stroke-width="3"/>
-<g fill="#dedfd6" stroke="#c9cec2" stroke-width="2">
-<path d="M370 110H774V147H370Z M550 192H581V509H550Z M246 501H493V526H246Z"/>
-<rect x="49" y="200" width="53" height="218" rx="9"/></g>
-<g stroke="#fff" stroke-width="3"><rect x="142" y="217" width="183" height="202" rx="12" fill="#d0e8bf"/>
-<path d="M142 318H325 M195 217V252H272V217 M195 419V384H272V419" fill="none"/>
-<circle cx="233" cy="318" r="28" fill="none"/></g>
-<g id="roads"></g><g id="nodes"></g>
-<g transform="translate(657 330)" font-size="18" fill="#425953">
-<text font-weight="700">Route key</text>
-<path d="M0 34h43" stroke="#007661" stroke-width="8"/><text x="58" y="40">A* · Fastest</text>
-<path d="M0 70h43" stroke="#c86b19" stroke-width="5" stroke-dasharray="7 4"/><text x="58" y="76">BFS · Fewest links</text>
-<path d="M0 106h43" stroke="#b43246" stroke-width="5" stroke-dasharray="3 5"/><text x="58" y="112">Closed</text>
-</g></svg></div>
-<p>Approximate layout · Entrances and paths are unverified. For classroom use only.</p>
-<div id="results" aria-live="polite"></div>
-</section></div>
-<div class="grid lower">
-<details><summary>Walking-time model</summary><div id="model"></div></details>
-<details><summary>A* search trace</summary><p>Each row shows a location removed from the priority queue for expansion. Times are in seconds.</p><div id="trace"></div></details>
+<label for="goal">To</label><select id="goal"></select>
 </div>
-<footer>Reference &nbsp; <a href="https://www.cmrit.ac.in/wp-content/uploads/2021/10/NAAC-volume-1-SSR-1.pdf#page=261">CMRIT campus layout, p. 251</a> · Independent student prototype</footer>
-</main><script>const dataset = {"places": {"gate": ["Main Gate", 926, 170], "admin": ["Admin", 715, 170], "science": ["Basic Science", 525, 170], "library": ["Central Library", 405, 170], "canteen": ["Canteen", 525, 320], "ece": ["ECE Lab", 525, 482], "dwani": ["Dwani", 405, 320], "mech": ["Mechanical", 330, 482], "field": ["Football Ground", 208, 320], "hostel": ["Hostels", 80, 170], "court": ["Sports Court", 80, 482]}, "paths": [["gate", "admin", 78], ["admin", "science", 54], ["science", "library", 29], ["science", "canteen", 32], ["canteen", "ece", 38], ["library", "dwani", 31], ["dwani", "ece", 47], ["dwani", "canteen", 30], ["library", "hostel", 82], ["hostel", "court", 80], ["court", "mech", 56], ["mech", "ece", 41], ["mech", "dwani", 45], ["field", "dwani", 42], ["field", "court", 45], ["hostel", "field", 46]], "busy_path": ["canteen", "ece"], "rows": [["train", 0, 38.0], ["train", 3, 45.0], ["train", 6, 49.0], ["train", 9, 57.0], ["train", 12, 60.0], ["train", 15, 70.0], ["train", 18, 72.0], ["train", 21, 81.0], ["train", 24, 85.0], ["train", 27, 93.0], ["train", 30, 98.0], ["test", 4, 48.0], ["test", 10, 55.0], ["test", 17, 73.0], ["test", 23, 82.0], ["test", 29, 98.0]]};
+<hr>
+<div class="row"><label for="people">Canteen crowd</label><output id="count" for="people"></output></div>
+<input type="range" id="people" min="0" max="30" value="25">
+<div class="row presets"><button id="quiet">Quiet · 5</button><button id="lunch">Lunch · 25</button></div>
+<p id="busy"></p>
+<hr><details><summary id="closureTitle">Close walkways</summary><div id="closures"></div></details>
+</aside>
+<div id="walk">
+<section class="panel mapPanel">
+<div class="row mapTitle"><div><h2>Campus map</h2><small>Tap a destination · Simulated</small></div><div class="mode"><button id="compare" aria-pressed="true">Compare</button><button id="fast">A*</button><button id="short">BFS</button></div></div>
+<div class="map"><svg id="diagram" viewBox="0 0 1000 600" aria-label="Simulated CMRIT walkways" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="grass" width="48" height="10" patternUnits="userSpaceOnUse"><rect width="48" height="10" fill="#aad6a3"/><rect width="24" height="10" fill="#b2dbaa"/></pattern>
+<g id="tree"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"/><circle r="12" fill="#87bd8b"/><circle r="9" cx="-2" cy="-3" fill="#a3d29a"/></g>
+<g id="building"><rect y="7" width="116" height="54" rx="5" fill="#c2bcae"/><rect width="116" height="54" rx="5" fill="#f8f5eb" stroke="#d2cbbc" stroke-width="2"/><path d="M9 10h98v34H9Z" fill="#eae6db"/><path d="M15 16h22v10H15zM42 16h22v10H42z" fill="#d1d7d5"/></g>
+</defs><g id="landscape">
+<rect width="1000" height="600" fill="#e5efdf"/>
+<path d="M-20 23L1040 78M-10 580H1040M972 30V650M22 11V590" stroke="#cfded4" fill="none" stroke-width="25"/>
+<path d="M-20 23L1040 78M-10 580H1040M972 30V650M22 11V590" stroke="#fff" fill="none" stroke-width="2" stroke-dasharray="14 9"/>
+<path d="M639 205H940V547H639Z" fill="#d3e7cb" stroke="#f7f7ed" stroke-width="10" stroke-linejoin="round"/>
+<path d="M650 363Q745 280 790 366T934 400" stroke="#fffef3" fill="none" stroke-width="13"/>
+<g id="trees"></g>
+<g stroke="#f9fff7" stroke-width="3"><rect x="115" y="224" width="170" height="180" rx="7" fill="url(#grass)"/><path d="M115 314H285M161 224V250H239V224M161 404V378H239V404" fill="none"/><circle cx="200" cy="314" r="26" fill="none"/>
+<rect x="45" y="380" width="80" height="76" fill="#e2b69a"/><path d="M45 418h80M85 380v76" fill="none"/></g>
+<g><use href="#building" x="43" y="45"/><use href="#building" x="290" y="48"/><use href="#building" x="496" y="55"/><use href="#building" x="687" y="66"/><use href="#building" x="294" y="209"/><use href="#building" x="501" y="212"/><use href="#building" x="245" y="405"/><use href="#building" x="515" y="404"/></g>
+</g><g id="portrait" display="none">
+<rect width="540" height="700" fill="#e5efdf"/>
+<path d="M0 35H540M0 666H540" stroke="#f7faf5" stroke-width="14"/>
+<rect x="120" y="344" width="128" height="164" rx="8" fill="url(#grass)" stroke="white" stroke-width="3"/>
+<use href="#building" x="45" y="168"/><use href="#building" x="185" y="165"/><use href="#building" x="348" y="336"/><use href="#building" x="322" y="530"/>
+<g id="smallTrees"></g></g>
+<g id="roads"></g><g id="nodes"></g>
+<g id="badge"><rect x="669" y="251" width="248" height="182" fill="#123e35" rx="24"/>
+<g id="stat" fill="#e0ffa7" text-anchor="middle"></g></g>
+</svg></div>
+<div class="legend"><span>A* · Fastest</span><span>BFS · Fewest links</span><span>Closed</span></div>
+</section>
+<div id="results" aria-live="polite"></div>
+<section id="legs" class="panel"></section>
+</div>
+<div id="analysis" hidden><section class="panel"><h2>Walking-time model</h2><div id="model"></div></section>
+<section class="panel"><h2>A* search trace</h2><p>g is elapsed time. h is a lower bound on the remaining time, calculated from the fewest remaining links and the cheapest open link. A* expands the smallest f first.</p><div id="trace"></div></section></div>
+</div>
+<footer>Classroom simulation · Approximate map and synthetic walking times. Paths are unverified. &nbsp; <a href="https://www.cmrit.ac.in/wp-content/uploads/2021/10/NAAC-volume-1-SSR-1.pdf#page=261">Layout reference ↗</a></footer>
+</main><script>const dataset = {"places": {"gate": ["Main Gate", 916, 145], "admin": ["Admin", 745, 145], "science": ["Basic Science", 556, 145], "library": ["Central Library", 355, 145], "canteen": ["Canteen", 556, 313], "ece": ["ECE Lab", 556, 497], "dwani": ["Dwani", 355, 313], "mech": ["Mechanical", 318, 497], "field": ["Football Ground", 180, 313], "hostel": ["Hostels", 84, 145], "court": ["Sports Court", 84, 497]}, "paths": [["gate", "admin", 78], ["admin", "science", 54], ["science", "library", 29], ["science", "canteen", 32], ["canteen", "ece", 38], ["library", "dwani", 31], ["dwani", "ece", 47], ["dwani", "canteen", 30], ["library", "hostel", 82], ["hostel", "court", 80], ["court", "mech", 56], ["mech", "ece", 41], ["mech", "dwani", 45], ["field", "dwani", 42], ["field", "court", 45], ["hostel", "field", 46]], "busy_path": ["canteen", "ece"], "rows": [["train", 0, 38.0], ["train", 3, 45.0], ["train", 6, 49.0], ["train", 9, 57.0], ["train", 12, 60.0], ["train", 15, 70.0], ["train", 18, 72.0], ["train", 21, 81.0], ["train", 24, 85.0], ["train", 27, 93.0], ["train", 30, 98.0], ["test", 4, 48.0], ["test", 10, 55.0], ["test", 17, 73.0], ["test", 23, 82.0], ["test", 29, 98.0]]};
 // Browser implementation for static hosting, checked against routing.py.
 const training = dataset.rows.filter(row => row[0] === 'train');
 const heldOut = dataset.rows.filter(row => row[0] === 'test');
@@ -161,31 +195,43 @@ const table = (headers, rows) => '<table><thead><tr>'+headers.map(h=>'<th>'+h+'<
     '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 
 function draw(route, closed) {
-    const onPath = (path,a,b) => path.some((v,i) =>
+    const small=compact.matches;
+    const places=Object.fromEntries(Object.entries(campus.places).map(([id,[name,x,y]])=>
+        [id,[name,...(small && portrait[id] ? portrait[id] : [x,y])]]));
+    byId('diagram').setAttribute('viewBox',small?'0 0 540 700':'0 0 1000 600');
+    for(const key of ['badge','landscape','portrait'])
+        byId(key).setAttribute('display',small===(key==='portrait')?'inline':'none');
+    const includes = (path,a,b) => path.some((v,i) =>
         (v===a && path[i+1]===b) || (v===b && path[i+1]===a));
     const base=[], lines=[], overlay=[];
     campus.paths.forEach(([a,b],i)=>{
-        const [,x,y]=campus.places[a], [,u,v]=campus.places[b];
+        const [,x,y]=places[a], [,u,v]=places[b];
         const line = (color,width,dash='none') =>
-            `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
-        if (closed.includes(i)) {base.push(line('#b43246',5,'3 5'));return;}
-        base.push(line('#bbc8be',7));
-        if (route && onPath(route.astar.path,a,b)) lines.push(line('#007661',12));
-        if (route && onPath(route.bfs.path,a,b)) overlay.push(line('#c86b19',5,'8 6'));
+            `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-linecap="round" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
+        base.push(line('#cfdbcd',20),line('#fffdf6',16));
+        if (closed.includes(i)) {lines.push(line('#a03951',6,'1 11'));return;}
+        if (route && mode!=='short' && includes(route.astar.path,a,b)) lines.push(line('#076957',12));
+        if (route && mode!=='fast' && includes(route.bfs.path,a,b)) overlay.push(line('#ee8b30',6,'8 12'));
     });
     byId('roads').innerHTML = [...base,...lines,...overlay].join('');
-    byId('nodes').innerHTML = Object.entries(campus.places).map(([id,[label,x,y]])=>{
+    byId('nodes').innerHTML = Object.entries(places).map(([id,[label,x,y]])=>{
         const selected = [startInput.value,goalInput.value].includes(id);
-        const width = label.length*9.8+16;
-        const below = ['library','dwani','mech','court','ece'].includes(id);
-        const dy = below? 33:-24;
-        return `<g transform="translate(${x} ${y})">
-        <circle r="10" fill="${selected?'#113e36':'white'}" stroke="${selected?'#b8e879':'#38564d'}" stroke-width="4"/>
-        <rect x="${-width/2}" y="${dy-18}" width="${width}" height="25" rx="6" fill="${selected?'#113e36':'white'}"/>
-        <text text-anchor="middle" y="${dy}" font-weight="650" font-size="17" fill="${selected?'white':'#193b34'}">${nameOf(id)}</text></g>`;
+        const width = label.length*9.2+24;
+        const dy = ['field','library','mech','court','ece','canteen','dwani'].includes(id)? 43:-30;
+        return `<g transform="translate(${x} ${y})" role="button" tabindex="0" data-node="${id}" aria-label="Go to ${nameOf(id)}">
+        <circle r="${selected?17:10}" fill="${selected?'#113e36':'white'}" stroke="${selected?'#d7fb8c':'#456b61'}" stroke-width="4"/>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700">${selected?(id===startInput.value?'A':'B'):''}</text>
+        <rect x="${-width/2}" y="${dy-21}" width="${width}" height="30" rx="8" fill="${selected?'#113e36':'white'}"/>
+        <text text-anchor="middle" y="${dy}" font-weight="650" font-size="18" fill="${selected?'white':'#193b34'}">${nameOf(id)}</text></g>`;
     }).join('');
+    const focus=route?.[mode==='short'?'bfs':'astar'];
+    byId('stat').innerHTML=focus?`<text x="793" y="290" font-size="16" letter-spacing="2">${mode==='short'?'BFS':'A*'} WALK TIME</text>
+        <text x="793" y="357" font-size="54" font-weight="700">${duration(focus.seconds)}</text>
+        <text x="793" y="398" font-size="17">${focus.legs.length} links · ${crowd.value} people</text>`:'<text x="793" y="345" font-size="23">No open route</text>';
+    byId('legs').innerHTML=focus?.legs.length?'<h2>'+(mode==='short'?'BFS':'A*')+' walk breakdown</h2>'+table(['Walkway','Time','Elapsed'],focus.legs.map((s,i)=>[
+        nameOf(focus.path[i])+' → '+nameOf(focus.path[i+1]),s.toFixed(1)+' s',duration(focus.legs.slice(0,i+1).reduce((a,b)=>a+b,0))
+    ])):'';
 }
-
 function explainModel(){
     const m=campus.model;
     const prediction=x=>m.intercept+m.slope*x;
@@ -200,7 +246,8 @@ async function update(){
     const closed=Array.from(document.querySelectorAll('#closures input:checked'),e=>+e.value);
     const params=new URLSearchParams({start:startInput.value,goal:goalInput.value,people:crowd.value});
     closed.forEach(i=>params.append('closed',i));
-    byId('count').textContent=crowd.value;
+    byId('count').textContent=crowd.value+' people';
+    byId('busy').innerHTML=campus.busy_path.map(nameOf).join(' ↔ ')+' · '+(campus.model.intercept+campus.model.slope*crowd.value).toFixed(0)+' s predicted';
     byId('closureTitle').textContent=closed.length?'Closed walkways ('+closed.length+')':'Close walkways';
     byId('quiet').classList.toggle('active',+crowd.value===5);
     byId('lunch').classList.toggle('active',+crowd.value===25);
@@ -219,7 +266,7 @@ async function update(){
         const message=route.astar.path.length===1?'Already at your destination.':
             saved>0.001?'A* saves '+saved.toFixed(1)+' seconds over BFS.':'Both routes take the same time.';
         byId('results').innerHTML=[route.astar,route.bfs].map((r,i)=>
-            `<article>${i?'BFS':'A*'} · ${r.legs.length} links<b>${duration(r.seconds)}</b>${r.path.map(nameOf).join(' → ')}</article>`
+            `<article><small>${i?'BFS · Fewest links':'A* · Fastest'} (${r.legs.length})</small><b>${duration(r.seconds)}</b><div>${r.path.map(nameOf).join(' → ')}</div></article>`
         ).join('')+'<strong>'+message+'</strong>';
         byId('trace').innerHTML=table(['Location','g','h','f = g + h'],route.trace.map(([id,...values])=>
             [nameOf(id),...values.map(v=>v.toFixed(1))]));
@@ -229,11 +276,57 @@ async function update(){
 }
 
 function fail(){
-    byId('results').innerHTML=byId('trace').innerHTML=byId('roads').innerHTML=byId('nodes').innerHTML='';
+    byId('stat').innerHTML=byId('legs').innerHTML=byId('results').innerHTML=byId('trace').innerHTML=byId('roads').innerHTML=byId('nodes').innerHTML='';
     byId('error').textContent='Cannot load routes. Reload the page.';
 }
 
+const compact=matchMedia('(max-width: 620px), (min-width: 821px) and (max-width: 1000px)');
+const portrait={gate:[435,95],admin:[239,95],science:[435,272],library:[239,272],hostel:[74,272],
+    field:[106,436],dwani:[271,436],canteen:[435,436],court:[85,602],mech:[271,602],ece:[435,602]};
+let mode='compare';
+function setMode(id){
+    mode=id;
+    for(const key of ['compare','fast','short']) byId(key).setAttribute('aria-pressed',key===id);
+}
+function switchTab(lab){
+    byId('walk').hidden=lab;
+    byId('analysis').hidden=!lab;
+    byId('heading').textContent=lab?'Algorithm lab':'Plan your walk';
+    byId('lab').setAttribute('aria-pressed',lab);
+    byId('planner').setAttribute('aria-pressed',!lab);
+}
+function setup(){
+    compact.addEventListener('change',update);
+    byId('smallTrees').innerHTML=Array.from({length:14},(_,i)=>
+        `<use href="#tree" x="39" y="${110+i*34}"/><use href="#tree" x="510" y="${110+i*34}"/>`).join('');
+    for(const key of ['compare','fast','short']) byId(key).onclick=()=>{setMode(key);update();};
+    byId('planner').onclick=()=>switchTab(false);
+    byId('lab').onclick=()=>switchTab(true);
+    byId('nodes').onclick=async e=>{
+        const id=e.target.closest('[data-node]')?.dataset.node;
+        if(!id) return;
+        goalInput.value=id;
+        await update();
+        if(e.detail===0) document.querySelector('[data-node="'+CSS.escape(id)+'"]')?.focus();
+    };
+    byId('nodes').onkeydown=e=>{
+        if(['Enter',' '].includes(e.key)){
+            e.preventDefault();
+            e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+        }
+    };
+    const trees=[];
+    for(const [x,y,n,dx,dy] of [[50,206,6,0,26],[164,76,4,29,0],[427,90,3,25,0],
+        [841,83,4,27,0],[596,360,5,0,25],[654,225,11,27,0],[663,518,10,28,0],
+        [647,255,8,0,30],[933,262,8,0,30],[129,544,6,28,0],[410,224,3,25,0],
+        [690,460,4,26,5],[858,461,2,29,-4],[406,466,3,29,0]]){
+        for(let i=0;i<n;i++) trees.push(`<use href="#tree" transform="translate(${x+i*dx} ${y+i*dy}) scale(${.72+(i%3)*.14})"/>`);
+    }
+    byId('trees').innerHTML=trees.join('');
+}
+
 function reset(){
+    setMode("compare");
     startInput.value='gate'; goalInput.value='ece'; crowd.value=25;
     document.querySelectorAll('#closures input').forEach(c=>c.checked=false);
     return update();
@@ -255,6 +348,7 @@ async function init(){
     byId('quiet').onclick=()=>{crowd.value=5;return update();};
     byId('lunch').onclick=()=>{crowd.value=25;return update();};
     byId('reset').onclick=reset;
+    setup();
     await reset();
 }
 init().catch(fail);

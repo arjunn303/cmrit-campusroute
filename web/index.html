@@ -4,47 +4,63 @@
 <title>CampusRoute | CMRIT Bengaluru</title>
 <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
 <body>
-<header><div><b><span>↗</span> CampusRoute</b><small>CMRIT &nbsp; / &nbsp; Bengaluru</small></div><small>BEC515A · ISMLA</small></header>
+<header><nav>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#076957"/><g fill="none" stroke="#dbff94" stroke-width="2.6"><path d="M11 25h11a4 4 0 0 0 0-8h-8a3.5 3.5 0 0 1 0-7h10"/><circle cx="25" cy="10" r="3" fill="#076957"/><circle cx="10" cy="25" r="3" fill="#076957"/></g></svg>CampusRoute</div>
+<div class="tabs"><button id="planner" aria-pressed="true">Route planner</button><button id="lab" aria-pressed="false">Algorithm lab</button></div>
+<a class="source" href="https://github.com/arjunn303/cmrit-campusroute" target="_blank" rel="noopener">Source code ↗</a>
+</nav></header>
 <main>
-<div class="title"><h1>Plan a campus walk</h1><button id="reset">Reset demo</button></div>
+<div class="row intro"><div><div class="eyebrow">CMRIT &nbsp; / &nbsp; BENGALURU</div><h1 id="heading">Plan your walk</h1></div><button id="reset">↺ &nbsp;Reset demo</button></div>
 <p id="error" role="alert"></p>
-<div class="grid">
-<aside>
+<div id="layout">
+<aside class="panel">
+<div class="row"><h2>Trip details</h2><button id="swap" title="Swap start and destination">⇅ &nbsp;Swap</button></div>
+<div class="places">
 <label for="start">From</label><select id="start"></select>
-<div class="title"><label for="goal">To</label><button id="swap">⇅ Swap</button></div><select id="goal"></select>
-<hr>
-<div class="title"><label for="people">Crowd count</label><strong id="count">25</strong></div>
-<p id="busy"></p>
-<input type="range" id="people" min="0" max="30" value="25">
-<div class="title"><button id="quiet">Quiet · 5</button><button id="lunch">Lunch · 25</button></div>
-<hr><details><summary id="closureTitle">Close walkways</summary>
-<div id="closures"></div></details>
-</aside>
-<section>
-<div class="title"><h2>Campus schematic</h2><small>Simulated walks</small></div>
-<div class="map"><svg viewBox="0 0 1010 565" role="img" aria-label="Schematic campus routes with main gate on the right">
-<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#cfdad2"/></pattern></defs>
-<rect width="1010" height="565" fill="url(#dots)"/>
-<path d="M32 58 L964 110 V216 H598 V536 H32Z" fill="#f9f8ee" stroke="#cfd6c9" stroke-width="3"/>
-<g fill="#dedfd6" stroke="#c9cec2" stroke-width="2">
-<path d="M370 110H774V147H370Z M550 192H581V509H550Z M246 501H493V526H246Z"/>
-<rect x="49" y="200" width="53" height="218" rx="9"/></g>
-<g stroke="#fff" stroke-width="3"><rect x="142" y="217" width="183" height="202" rx="12" fill="#d0e8bf"/>
-<path d="M142 318H325 M195 217V252H272V217 M195 419V384H272V419" fill="none"/>
-<circle cx="233" cy="318" r="28" fill="none"/></g>
-<g id="roads"></g><g id="nodes"></g>
-<g transform="translate(657 330)" font-size="18" fill="#425953">
-<text font-weight="700">Route key</text>
-<path d="M0 34h43" stroke="#007661" stroke-width="8"/><text x="58" y="40">A* · Fastest</text>
-<path d="M0 70h43" stroke="#c86b19" stroke-width="5" stroke-dasharray="7 4"/><text x="58" y="76">BFS · Fewest links</text>
-<path d="M0 106h43" stroke="#b43246" stroke-width="5" stroke-dasharray="3 5"/><text x="58" y="112">Closed</text>
-</g></svg></div>
-<p>Approximate layout · Entrances and paths are unverified. For classroom use only.</p>
-<div id="results" aria-live="polite"></div>
-</section></div>
-<div class="grid lower">
-<details><summary>Walking-time model</summary><div id="model"></div></details>
-<details><summary>A* search trace</summary><p>Each row shows a location removed from the priority queue for expansion. Times are in seconds.</p><div id="trace"></div></details>
+<label for="goal">To</label><select id="goal"></select>
 </div>
-<footer>Reference &nbsp; <a href="https://www.cmrit.ac.in/wp-content/uploads/2021/10/NAAC-volume-1-SSR-1.pdf#page=261">CMRIT campus layout, p. 251</a> · Independent student prototype</footer>
+<hr>
+<div class="row"><label for="people">Canteen crowd</label><output id="count" for="people"></output></div>
+<input type="range" id="people" min="0" max="30" value="25">
+<div class="row presets"><button id="quiet">Quiet · 5</button><button id="lunch">Lunch · 25</button></div>
+<p id="busy"></p>
+<hr><details><summary id="closureTitle">Close walkways</summary><div id="closures"></div></details>
+</aside>
+<div id="walk">
+<section class="panel mapPanel">
+<div class="row mapTitle"><div><h2>Campus map</h2><small>Tap a destination · Simulated</small></div><div class="mode"><button id="compare" aria-pressed="true">Compare</button><button id="fast">A*</button><button id="short">BFS</button></div></div>
+<div class="map"><svg id="diagram" viewBox="0 0 1000 600" aria-label="Simulated CMRIT walkways" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="grass" width="48" height="10" patternUnits="userSpaceOnUse"><rect width="48" height="10" fill="#aad6a3"/><rect width="24" height="10" fill="#b2dbaa"/></pattern>
+<g id="tree"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"/><circle r="12" fill="#87bd8b"/><circle r="9" cx="-2" cy="-3" fill="#a3d29a"/></g>
+<g id="building"><rect y="7" width="116" height="54" rx="5" fill="#c2bcae"/><rect width="116" height="54" rx="5" fill="#f8f5eb" stroke="#d2cbbc" stroke-width="2"/><path d="M9 10h98v34H9Z" fill="#eae6db"/><path d="M15 16h22v10H15zM42 16h22v10H42z" fill="#d1d7d5"/></g>
+</defs><g id="landscape">
+<rect width="1000" height="600" fill="#e5efdf"/>
+<path d="M-20 23L1040 78M-10 580H1040M972 30V650M22 11V590" stroke="#cfded4" fill="none" stroke-width="25"/>
+<path d="M-20 23L1040 78M-10 580H1040M972 30V650M22 11V590" stroke="#fff" fill="none" stroke-width="2" stroke-dasharray="14 9"/>
+<path d="M639 205H940V547H639Z" fill="#d3e7cb" stroke="#f7f7ed" stroke-width="10" stroke-linejoin="round"/>
+<path d="M650 363Q745 280 790 366T934 400" stroke="#fffef3" fill="none" stroke-width="13"/>
+<g id="trees"></g>
+<g stroke="#f9fff7" stroke-width="3"><rect x="115" y="224" width="170" height="180" rx="7" fill="url(#grass)"/><path d="M115 314H285M161 224V250H239V224M161 404V378H239V404" fill="none"/><circle cx="200" cy="314" r="26" fill="none"/>
+<rect x="45" y="380" width="80" height="76" fill="#e2b69a"/><path d="M45 418h80M85 380v76" fill="none"/></g>
+<g><use href="#building" x="43" y="45"/><use href="#building" x="290" y="48"/><use href="#building" x="496" y="55"/><use href="#building" x="687" y="66"/><use href="#building" x="294" y="209"/><use href="#building" x="501" y="212"/><use href="#building" x="245" y="405"/><use href="#building" x="515" y="404"/></g>
+</g><g id="portrait" display="none">
+<rect width="540" height="700" fill="#e5efdf"/>
+<path d="M0 35H540M0 666H540" stroke="#f7faf5" stroke-width="14"/>
+<rect x="120" y="344" width="128" height="164" rx="8" fill="url(#grass)" stroke="white" stroke-width="3"/>
+<use href="#building" x="45" y="168"/><use href="#building" x="185" y="165"/><use href="#building" x="348" y="336"/><use href="#building" x="322" y="530"/>
+<g id="smallTrees"></g></g>
+<g id="roads"></g><g id="nodes"></g>
+<g id="badge"><rect x="669" y="251" width="248" height="182" fill="#123e35" rx="24"/>
+<g id="stat" fill="#e0ffa7" text-anchor="middle"></g></g>
+</svg></div>
+<div class="legend"><span>A* · Fastest</span><span>BFS · Fewest links</span><span>Closed</span></div>
+</section>
+<div id="results" aria-live="polite"></div>
+<section id="legs" class="panel"></section>
+</div>
+<div id="analysis" hidden><section class="panel"><h2>Walking-time model</h2><div id="model"></div></section>
+<section class="panel"><h2>A* search trace</h2><p>g is elapsed time. h is a lower bound on the remaining time, calculated from the fewest remaining links and the cheapest open link. A* expands the smallest f first.</p><div id="trace"></div></section></div>
+</div>
+<footer>Classroom simulation · Approximate map and synthetic walking times. Paths are unverified. &nbsp; <a href="https://www.cmrit.ac.in/wp-content/uploads/2021/10/NAAC-volume-1-SSR-1.pdf#page=261">Layout reference ↗</a></footer>
 </main></body></html>

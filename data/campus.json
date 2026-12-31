@@ -1,34 +1,145 @@
 {
   "places": {
-    "gate": ["Main Gate", 926, 170],
-    "admin": ["Admin", 715, 170],
-    "science": ["Basic Science", 525, 170],
-    "library": ["Central Library", 405, 170],
-    "canteen": ["Canteen", 525, 320],
-    "ece": ["ECE Lab", 525, 482],
-    "dwani": ["Dwani", 405, 320],
-    "mech": ["Mechanical", 330, 482],
-    "field": ["Football Ground", 208, 320],
-    "hostel": ["Hostels", 80, 170],
-    "court": ["Sports Court", 80, 482]
+    "gate": [
+      "Main Gate",
+      916,
+      145
+    ],
+    "admin": [
+      "Admin",
+      745,
+      145
+    ],
+    "science": [
+      "Basic Science",
+      556,
+      145
+    ],
+    "library": [
+      "Central Library",
+      355,
+      145
+    ],
+    "canteen": [
+      "Canteen",
+      556,
+      313
+    ],
+    "ece": [
+      "ECE Lab",
+      556,
+      497
+    ],
+    "dwani": [
+      "Dwani",
+      355,
+      313
+    ],
+    "mech": [
+      "Mechanical",
+      318,
+      497
+    ],
+    "field": [
+      "Football Ground",
+      180,
+      313
+    ],
+    "hostel": [
+      "Hostels",
+      84,
+      145
+    ],
+    "court": [
+      "Sports Court",
+      84,
+      497
+    ]
   },
   "paths": [
-    ["gate","admin",78],
-    ["admin","science",54],
-    ["science","library",29],
-    ["science","canteen",32],
-    ["canteen","ece",38],
-    ["library","dwani",31],
-    ["dwani","ece",47],
-    ["dwani","canteen",30],
-    ["library","hostel",82],
-    ["hostel","court",80],
-    ["court","mech",56],
-    ["mech","ece",41],
-    ["mech","dwani",45],
-    ["field","dwani",42],
-    ["field","court",45],
-    ["hostel","field",46]
+    [
+      "gate",
+      "admin",
+      78
+    ],
+    [
+      "admin",
+      "science",
+      54
+    ],
+    [
+      "science",
+      "library",
+      29
+    ],
+    [
+      "science",
+      "canteen",
+      32
+    ],
+    [
+      "canteen",
+      "ece",
+      38
+    ],
+    [
+      "library",
+      "dwani",
+      31
+    ],
+    [
+      "dwani",
+      "ece",
+      47
+    ],
+    [
+      "dwani",
+      "canteen",
+      30
+    ],
+    [
+      "library",
+      "hostel",
+      82
+    ],
+    [
+      "hostel",
+      "court",
+      80
+    ],
+    [
+      "court",
+      "mech",
+      56
+    ],
+    [
+      "mech",
+      "ece",
+      41
+    ],
+    [
+      "mech",
+      "dwani",
+      45
+    ],
+    [
+      "field",
+      "dwani",
+      42
+    ],
+    [
+      "field",
+      "court",
+      45
+    ],
+    [
+      "hostel",
+      "field",
+      46
+    ]
   ],
-  "busy_path": ["canteen","ece"]
+  "busy_path": [
+    "canteen",
+    "ece"
+  ]
 }

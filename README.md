@@ -4,6 +4,12 @@
 
 Compare BFS and A* on an approximate CMRIT campus map. Linear regression predicts the walking time on one crowded path from simulated observations. Try **Quiet** and **Lunch** to see when the fastest route changes.
 
+## Explore the demo
+
+Select a destination on the map or use the dropdowns. Compare the routes side by side, isolate either path with the A* and BFS buttons, and inspect each walking leg. Use **Algorithm lab** for the regression fit, test errors and A* expansion trace. Both views share the same inputs. On small screens the schematic rearranges landmarks for readability. All costs stay the same.
+
+[Editable Figma assets](design/README.md) · [Desktop planner](design/Planner.svg) · [Mobile planner](design/Mobile-planner.svg) · [Algorithm lab](design/Algorithm-lab.svg)
+
 ## Run without Python
 
 Double-click index.html. It contains the complete static app. To publish, push the extracted project to GitHub with index.html and vercel.json at the repository root. Import it at https://vercel.com/new using Other and the default root. Only index.html is copied into dist for hosting. No environment variables are required.
@@ -26,7 +32,7 @@ With Microsoft's Python and Python Debugger extensions installed, select the int
 1. Select Reset demo. At 25 people, BFS takes 4 links via Canteen in 252 s. A* takes 5 via Central Library and Dwani in 239 s. Show the 13 s saving.
 2. Select Quiet. Both use Canteen in 212 s. Compare counts 18 and 19. Explain the switch using [VIVA.md](VIVA.md).
 3. With Quiet selected, close Canteen ↔ ECE Lab. Observe the detour. Close Main Gate ↔ Admin to show an unreachable goal. Reset.
-4. Expand the model table and A* trace. Change the origin and destination or swap them.
+4. Select Algorithm lab to inspect the model table and A* trace. Change the origin and destination or swap them.
 
 ## Map provenance and scope
 
@@ -43,7 +49,7 @@ The schematic follows the broad approach road, bend, building strip and open gro
 
 ## Calibrate with campus observations
 
-1. Keep a copy of the supplied files. Walk the site, confirm public entrances and record actual junctions. Edit each place as [name, x, y] in a 1010 × 565 SVG. Keep IDs gate and ece for the reset defaults. Adjust the decorative background in web/index.html if needed. Crossed lines only connect at shared node IDs.
+1. Keep a copy of the supplied files. Walk the site, confirm public entrances and record actual junctions. Edit each place as [name, x, y] in a 1010 × 565 SVG. Keep IDs gate and ece for the reset defaults. For the compact layout also edit the portrait coordinates in web/app.js. Adjust the decorative background in web/index.html if needed. Crossed lines only connect at shared node IDs.
 2. Add each verified two-way path once as [from, to, seconds]. Use median walking times on ordinary links. Delete inaccessible paths. The model replaces the entire time on busy_path, including its baseline. If changing busy_path, collect a new dataset for that link.
 3. At the same point on the busy path, count visible people at departure and time the entire walk in seconds. Record anonymous counts and durations only. Repeat at quiet and busy times in both directions. The model assumes the same effect both ways. Check this assumption.
 4. Replace walks.csv with real rows using the existing header. Use train for earlier days and test for a separate day. Include varied counts between 0 and 30. Keep the test day out of model selection. Restart app.py to refit. Review test errors and compare actual end-to-end walks before reporting results. Update simulation labels only to reflect verified changes.

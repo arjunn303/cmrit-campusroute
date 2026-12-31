@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1799" viewBox="0 0 390 1799" font-family="Inter,Arial,sans-serif">
+<rect x="0" y="0" width="390" height="1767" rx="0" stroke="none" fill="#f5f7f5"/>
+<rect x="0" y="0" width="390" height="116" rx="0" stroke="none" fill="#ffffff"/>
+<g transform="translate(15.59375 12) scale(1.0)"><rect width="36" height="36" rx="11" fill="#076957"></rect><g fill="none" stroke="#dbff94" stroke-width="2.6"><path d="M11 25h11a4 4 0 0 0 0-8h-8a3.5 3.5 0 0 1 0-7h10"></path><circle cx="25" cy="10" r="3" fill="#076957"></circle><circle cx="10" cy="25" r="3" fill="#076957"></circle></g></g>
+<text x="61.59375" y="37.2" font-size="22" letter-spacing="-1" font-weight="600" fill="#162e2d">CampusRoute</text>
+<rect x="15.59375" y="60" width="358.796875" height="43" rx="12" stroke="none" fill="#eff3f1"/>
+<rect x="19.59375" y="64" width="175.40625" height="35" rx="8" stroke="none" fill="#ffffff"/>
+<text x="59.6875" y="86.4" font-size="14" letter-spacing="0" font-weight="600" fill="#076957">Route planner</text>
+<text x="236.71875" y="86.4" font-size="14" letter-spacing="0" font-weight="600" fill="#526763">Algorithm lab</text>
+<text x="288.6875" y="33.7" font-size="12" letter-spacing="0" font-weight="600" fill="#076957">Source code ↗</text>
+<text x="15.59375" y="144.85" font-size="11" letter-spacing="1.8" font-weight="600" fill="#076957">CMRIT   /   BENGALURU</text>
+<text x="15.59375" y="178.0" font-size="30" letter-spacing="-1.7" font-weight="600" fill="#162e2d">Plan your walk</text>
+<rect x="266.234375" y="141.5" width="108.15625" height="37" rx="10" stroke="#dae3df" fill="#ffffff"/>
+<text x="277.234375" y="164.2" font-size="12" letter-spacing="0" font-weight="600" fill="#162e2d">↺  Reset demo</text>
+<rect x="15.59375" y="204" width="358.796875" height="358.5" rx="20" stroke="#dae3df" fill="#ffffff"/>
+<text x="32.59375" y="244.5" font-size="20" letter-spacing="-0.6" font-weight="600" fill="#162e2d">Trip details</text>
+<rect x="285.03125" y="221" width="72.359375" height="33" rx="10" stroke="none" fill="#ffffff"/>
+<text x="293.03125" y="242.4" font-size="14" letter-spacing="0" font-weight="600" fill="#076957">⇅  Swap</text>
+<text x="32.59375" y="270.55" font-size="13" letter-spacing="0" font-weight="600" fill="#526763">From</text>
+<rect x="32.59375" y="280.5" width="157.390625" height="41" rx="10" stroke="#dae3df" fill="#ffffff"/>
+<text x="44.59375" y="305.9" font-size="14" letter-spacing="0" font-weight="600" fill="#162e2d">Main Gate</text>
+<text x="166.984375" y="305.9" font-size="14" letter-spacing="0" font-weight="600" fill="#162e2d">⌄</text>
+<text x="199.984375" y="270.55" font-size="13" letter-spacing="0" font-weight="600" fill="#526763">To</text>
+<rect x="199.984375" y="280.5" width="157.40625" height="41" rx="10" stroke="#dae3df" fill="#ffffff"/>
+<text x="211.984375" y="305.9" font-size="14" letter-spacing="0" font-weight="600" fill="#162e2d">ECE Lab</text>
+<text x="334.390625" y="305.9" font-size="14" letter-spacing="0" font-weight="600" fill="#162e2d">⌄</text>
+<rect x="32.59375" y="333.5" width="324.796875" height="1" rx="0" stroke="#dae3df" fill="none"/>
+<text x="32.59375" y="365.75" font-size="15" letter-spacing="0" font-weight="600" fill="#162e2d">Canteen crowd</text>
+<rect x="274.65625" y="346.5" width="82.734375" height="29.5" rx="8" stroke="none" fill="#e6f5ed"/>
+<text x="284.65625" y="365.05" font-size="13" letter-spacing="0" font-weight="600" fill="#076957">25 people</text>
+<rect x="32.59375" y="393" width="324.796875" height="16" rx="0" stroke="none" fill="#ffffff"/>
+<rect x="32.59375" y="399" width="324.796875" height="4" rx="0" stroke="none" fill="#d1dfd8"/>
+<rect x="32.59375" y="399" width="270.6640625" height="4" rx="0" stroke="none" fill="#076957"/>
+<rect x="295.2578125" y="393" width="16" height="16" rx="8" stroke="none" fill="#076957"/>
+<rect x="32.59375" y="426" width="156.40625" height="39" rx="10" stroke="#dae3df" fill="#ffffff"/>
+<text x="82.359375" y="450.4" font-size="14" letter-spacing="0" font-weight="600" fill="#162e2d">Quiet · 5</text>
+<rect x="201" y="426" width="156.40625" height="39" rx="10" stroke="#076957" fill="#eaf6f0"/>
+<text x="243.625" y="450.4" font-size="14" letter-spacing="0" font-weight="600" fill="#076957">Lunch · 25</text>
+<text x="32.59375" y="492.4" font-size="14" letter-spacing="0" font-weight="400" fill="#526763">Canteen ↔ ECE Lab · 88 s predicted</text>
+<rect x="32.59375" y="510" width="324.796875" height="1" rx="0" stroke="#dae3df" fill="none"/>
+<text x="48.484375" y="538.75" font-size="15" letter-spacing="0" font-weight="600" fill="#162e2d">Close walkways</text>
+<rect x="15.59375" y="576.5" width="358.796875" height="573" rx="20" stroke="#dae3df" fill="#ffffff"/>
+<text x="26.59375" y="605.45" font-size="17" letter-spacing="-0.6" font-weight="600" fill="#162e2d">Campus map</text>
+<text x="26.59375" y="628.85" font-size="11" letter-spacing="0" font-weight="400" fill="#162e2d">Tap a destination · Simulated</text>
+<rect x="206.5625" y="590.5" width="156.828125" height="42" rx="12" stroke="none" fill="#eff3f1"/>
+<rect x="210.5625" y="594.5" width="74.046875" height="34" rx="8" stroke="none" fill="#ffffff"/>
+<text x="218.5625" y="616.05" font-size="13" letter-spacing="0" font-weight="600" fill="#076957">Compare</text>
+<text x="292.609375" y="616.05" font-size="13" letter-spacing="0" font-weight="600" fill="#526763">A*</text>
+<text x="326.640625" y="616.05" font-size="13" letter-spacing="0" font-weight="600" fill="#526763">BFS</text>
+<rect x="16.59375" y="645.5" width="356.796875" height="462.5" rx="0" stroke="none" fill="#e5efdf"/>
+<g transform="translate(16.59375 645.5) scale(0.6607349537037037)">
+<g id="portrait" display="inline">
+<rect width="540" height="700" fill="#e5efdf"></rect>
+<path d="M0 35H540M0 666H540" stroke="#f7faf5" stroke-width="14"></path>
+<rect x="120" y="344" width="128" height="164" rx="8" fill="#afd8a7" stroke="white" stroke-width="3"></rect>
+<g transform="translate(45 168)"><rect y="7" width="116" height="54" rx="5" fill="#c2bcae"></rect><rect width="116" height="54" rx="5" fill="#f8f5eb" stroke="#d2cbbc" stroke-width="2"></rect><path d="M9 10h98v34H9Z" fill="#eae6db"></path><path d="M15 16h22v10H15zM42 16h22v10H42z" fill="#d1d7d5"></path></g><g transform="translate(185 165)"><rect y="7" width="116" height="54" rx="5" fill="#c2bcae"></rect><rect width="116" height="54" rx="5" fill="#f8f5eb" stroke="#d2cbbc" stroke-width="2"></rect><path d="M9 10h98v34H9Z" fill="#eae6db"></path><path d="M15 16h22v10H15zM42 16h22v10H42z" fill="#d1d7d5"></path></g><g transform="translate(348 336)"><rect y="7" width="116" height="54" rx="5" fill="#c2bcae"></rect><rect width="116" height="54" rx="5" fill="#f8f5eb" stroke="#d2cbbc" stroke-width="2"></rect><path d="M9 10h98v34H9Z" fill="#eae6db"></path><path d="M15 16h22v10H15zM42 16h22v10H42z" fill="#d1d7d5"></path></g><g transform="translate(322 530)"><rect y="7" width="116" height="54" rx="5" fill="#c2bcae"></rect><rect width="116" height="54" rx="5" fill="#f8f5eb" stroke="#d2cbbc" stroke-width="2"></rect><path d="M9 10h98v34H9Z" fill="#eae6db"></path><path d="M15 16h22v10H15zM42 16h22v10H42z" fill="#d1d7d5"></path></g>
+<g id="smallTrees"><g transform="translate(39 110)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 110)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 144)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 144)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 178)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 178)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 212)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 212)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 246)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 246)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 280)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 280)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 314)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 314)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 348)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 348)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 382)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 382)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 416)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 416)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 450)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 450)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 484)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 484)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 518)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 518)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(39 552)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g><g transform="translate(510 552)"><ellipse cx="3" cy="5" rx="12" ry="11" fill="#799f7938"></ellipse><circle r="12" fill="#87bd8b"></circle><circle r="9" cx="-2" cy="-3" fill="#a3d29a"></circle></g></g></g>
+<g id="roads"><line x1="435" y1="95" x2="239" y2="95" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="435" y1="95" x2="239" y2="95" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="239" y1="95" x2="435" y2="272" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="239" y1="95" x2="435" y2="272" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="435" y1="272" x2="239" y2="272" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="435" y1="272" x2="239" y2="272" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="435" y1="272" x2="435" y2="436" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="435" y1="272" x2="435" y2="436" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="435" y1="436" x2="435" y2="602" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="435" y1="436" x2="435" y2="602" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="239" y1="272" x2="271" y2="436" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="239" y1="272" x2="271" y2="436" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="271" y1="436" x2="435" y2="602" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="271" y1="436" x2="435" y2="602" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="271" y1="436" x2="435" y2="436" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="271" y1="436" x2="435" y2="436" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="239" y1="272" x2="74" y2="272" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="239" y1="272" x2="74" y2="272" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="74" y1="272" x2="85" y2="602" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="74" y1="272" x2="85" y2="602" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="85" y1="602" x2="271" y2="602" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="85" y1="602" x2="271" y2="602" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="271" y1="602" x2="435" y2="602" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="271" y1="602" x2="435" y2="602" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="271" y1="602" x2="271" y2="436" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="271" y1="602" x2="271" y2="436" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="106" y1="436" x2="271" y2="436" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="106" y1="436" x2="271" y2="436" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="106" y1="436" x2="85" y2="602" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="106" y1="436" x2="85" y2="602" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="74" y1="272" x2="106" y2="436" stroke="#cfdbcd" stroke-linecap="round" stroke-width="20" stroke-dasharray="none"></line><line x1="74" y1="272" x2="106" y2="436" stroke="#fffdf6" stroke-linecap="round" stroke-width="16" stroke-dasharray="none"></line><line x1="435" y1="95" x2="239" y2="95" stroke="#076957" stroke-linecap="round" stroke-width="12" stroke-dasharray="none"></line><line x1="239" y1="95" x2="435" y2="272" stroke="#076957" stroke-linecap="round" stroke-width="12" stroke-dasharray="none"></line><line x1="435" y1="272" x2="239" y2="272" stroke="#076957" stroke-linecap="round" stroke-width="12" stroke-dasharray="none"></line><line x1="239" y1="272" x2="271" y2="436" stroke="#076957" stroke-linecap="round" stroke-width="12" stroke-dasharray="none"></line><line x1="271" y1="436" x2="435" y2="602" stroke="#076957" stroke-linecap="round" stroke-width="12" stroke-dasharray="none"></line><line x1="435" y1="95" x2="239" y2="95" stroke="#ee8b30" stroke-linecap="round" stroke-width="6" stroke-dasharray="8 12"></line><line x1="239" y1="95" x2="435" y2="272" stroke="#ee8b30" stroke-linecap="round" stroke-width="6" stroke-dasharray="8 12"></line><line x1="435" y1="272" x2="435" y2="436" stroke="#ee8b30" stroke-linecap="round" stroke-width="6" stroke-dasharray="8 12"></line><line x1="435" y1="436" x2="435" y2="602" stroke="#ee8b30" stroke-linecap="round" stroke-width="6" stroke-dasharray="8 12"></line></g><g id="nodes"><g transform="translate(435 95)" role="button" tabindex="0" data-node="gate" aria-label="Go to Main Gate">
+        <circle r="17" fill="#113e36" stroke="#d7fb8c" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter">A</text>
+        <rect x="-53.4" y="-51" width="106.8" height="30" rx="8" fill="#113e36"></rect>
+        <text text-anchor="middle" y="-30" font-weight="650" font-size="18" fill="white" font-family="Inter">Main Gate</text></g><g transform="translate(239 95)" role="button" tabindex="0" data-node="admin" aria-label="Go to Admin">
+        <circle r="10" fill="white" stroke="#456b61" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter"></text>
+        <rect x="-35" y="-51" width="70" height="30" rx="8" fill="white"></rect>
+        <text text-anchor="middle" y="-30" font-weight="650" font-size="18" fill="#193b34" font-family="Inter">Admin</text></g><g transform="translate(435 272)" role="button" tabindex="0" data-node="science" aria-label="Go to Basic Science">
+        <circle r="10" fill="white" stroke="#456b61" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter"></text>
+        <rect x="-71.8" y="-51" width="143.6" height="30" rx="8" fill="white"></rect>
+        <text text-anchor="middle" y="-30" font-weight="650" font-size="18" fill="#193b34" font-family="Inter">Basic Science</text></g><g transform="translate(239 272)" role="button" tabindex="0" data-node="library" aria-label="Go to Central Library">
+        <circle r="10" fill="white" stroke="#456b61" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter"></text>
+        <rect x="-81" y="22" width="162" height="30" rx="8" fill="white"></rect>
+        <text text-anchor="middle" y="43" font-weight="650" font-size="18" fill="#193b34" font-family="Inter">Central Library</text></g><g transform="translate(435 436)" role="button" tabindex="0" data-node="canteen" aria-label="Go to Canteen">
+        <circle r="10" fill="white" stroke="#456b61" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter"></text>
+        <rect x="-44.199999999999996" y="22" width="88.39999999999999" height="30" rx="8" fill="white"></rect>
+        <text text-anchor="middle" y="43" font-weight="650" font-size="18" fill="#193b34" font-family="Inter">Canteen</text></g><g transform="translate(435 602)" role="button" tabindex="0" data-node="ece" aria-label="Go to ECE Lab">
+        <circle r="17" fill="#113e36" stroke="#d7fb8c" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter">B</text>
+        <rect x="-44.199999999999996" y="22" width="88.39999999999999" height="30" rx="8" fill="#113e36"></rect>
+        <text text-anchor="middle" y="43" font-weight="650" font-size="18" fill="white" font-family="Inter">ECE Lab</text></g><g transform="translate(271 436)" role="button" tabindex="0" data-node="dwani" aria-label="Go to Dwani">
+        <circle r="10" fill="white" stroke="#456b61" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter"></text>
+        <rect x="-35" y="22" width="70" height="30" rx="8" fill="white"></rect>
+        <text text-anchor="middle" y="43" font-weight="650" font-size="18" fill="#193b34" font-family="Inter">Dwani</text></g><g transform="translate(271 602)" role="button" tabindex="0" data-node="mech" aria-label="Go to Mechanical">
+        <circle r="10" fill="white" stroke="#456b61" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter"></text>
+        <rect x="-58" y="22" width="116" height="30" rx="8" fill="white"></rect>
+        <text text-anchor="middle" y="43" font-weight="650" font-size="18" fill="#193b34" font-family="Inter">Mechanical</text></g><g transform="translate(106 436)" role="button" tabindex="0" data-node="field" aria-label="Go to Football Ground">
+        <circle r="10" fill="white" stroke="#456b61" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter"></text>
+        <rect x="-81" y="22" width="162" height="30" rx="8" fill="white"></rect>
+        <text text-anchor="middle" y="43" font-weight="650" font-size="18" fill="#193b34" font-family="Inter">Football Ground</text></g><g transform="translate(74 272)" role="button" tabindex="0" data-node="hostel" aria-label="Go to Hostels">
+        <circle r="10" fill="white" stroke="#456b61" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter"></text>
+        <rect x="-44.199999999999996" y="-51" width="88.39999999999999" height="30" rx="8" fill="white"></rect>
+        <text text-anchor="middle" y="-30" font-weight="650" font-size="18" fill="#193b34" font-family="Inter">Hostels</text></g><g transform="translate(85 602)" role="button" tabindex="0" data-node="court" aria-label="Go to Sports Court">
+        <circle r="10" fill="white" stroke="#456b61" stroke-width="4"></circle>
+        <text text-anchor="middle" y="6" fill="white" font-size="17" font-weight="700" font-family="Inter"></text>
+        <rect x="-67.19999999999999" y="22" width="134.39999999999998" height="30" rx="8" fill="white"></rect>
+        <text text-anchor="middle" y="43" font-weight="650" font-size="18" fill="#193b34" font-family="Inter">Sports Court</text></g></g>
+
+</g>
+<text x="46.59375" y="1131.85" font-size="11" letter-spacing="0" font-weight="600" fill="#162e2d">A* · Fastest</text>
+<text x="170.40625" y="1131.85" font-size="11" letter-spacing="0" font-weight="600" fill="#162e2d">BFS · Fewest links</text>
+<text x="326.859375" y="1131.85" font-size="11" letter-spacing="0" font-weight="600" fill="#162e2d">Closed</text>
+<rect x="15.59375" y="1165.5" width="175.390625" height="161" rx="20" stroke="#8fc6b4" fill="#edf9f3"/>
+<text x="28.59375" y="1194.2" font-size="12" letter-spacing="0" font-weight="600" fill="#076957">A* · Fastest (5)</text>
+<text x="28.59375" y="1229.05" font-size="23" letter-spacing="-1" font-weight="600" fill="#076957">3m 59s</text>
+<text x="28.59375" y="1254.2" font-size="12" letter-spacing="0" font-weight="400" fill="#162e2d">Main Gate → Admin → </text>
+<text x="28.59375" y="1272.2" font-size="12" letter-spacing="0" font-weight="400" fill="#162e2d">Basic Science → Central </text>
+<text x="28.59375" y="1290.2" font-size="12" letter-spacing="0" font-weight="400" fill="#162e2d">Library → Dwani → ECE </text>
+<text x="28.59375" y="1308.2" font-size="12" letter-spacing="0" font-weight="400" fill="#162e2d">Lab</text>
+<rect x="198.984375" y="1165.5" width="175.40625" height="161" rx="20" stroke="#dae3df" fill="#ffffff"/>
+<text x="211.984375" y="1194.2" font-size="12" letter-spacing="0" font-weight="600" fill="#ab5012">BFS · Fewest links (4)</text>
+<text x="211.984375" y="1229.05" font-size="23" letter-spacing="-1" font-weight="600" fill="#ab5012">4m 12s</text>
+<text x="211.984375" y="1254.2" font-size="12" letter-spacing="0" font-weight="400" fill="#162e2d">Main Gate → Admin → </text>
+<text x="211.984375" y="1272.2" font-size="12" letter-spacing="0" font-weight="400" fill="#162e2d">Basic Science → Canteen </text>
+<text x="211.984375" y="1290.2" font-size="12" letter-spacing="0" font-weight="400" fill="#162e2d">→ ECE Lab</text>
+<text x="15.59375" y="1350.25" font-size="15" letter-spacing="0" font-weight="600" fill="#162e2d">A* saves 13.0 seconds over BFS.</text>
+<rect x="15.59375" y="1373" width="358.796875" height="307" rx="20" stroke="#dae3df" fill="#ffffff"/>
+<text x="32.59375" y="1412.0" font-size="20" letter-spacing="-0.6" font-weight="600" fill="#162e2d">A* walk breakdown</text>
+<text x="37.59375" y="1454.55" font-size="13" letter-spacing="0" font-weight="600" fill="#526763">Walkway</text>
+<text x="249.703125" y="1454.55" font-size="13" letter-spacing="0" font-weight="600" fill="#526763">Time</text>
+<text x="302" y="1454.55" font-size="13" letter-spacing="0" font-weight="600" fill="#526763">Elapsed</text>
+<text x="37.59375" y="1493.05" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">Main Gate → Admin</text>
+<text x="249.703125" y="1493.05" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">78.0 s</text>
+<text x="305.359375" y="1493.05" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">1m 18s</text>
+<text x="37.59375" y="1531.55" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">Admin → Basic Science</text>
+<text x="249.703125" y="1531.55" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">54.0 s</text>
+<text x="305.359375" y="1531.55" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">2m 12s</text>
+<text x="37.59375" y="1570.05" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">Basic Science → Central Library</text>
+<text x="249.703125" y="1570.05" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">29.0 s</text>
+<text x="305.359375" y="1570.05" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">2m 41s</text>
+<text x="37.59375" y="1608.55" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">Central Library → Dwani</text>
+<text x="249.703125" y="1608.55" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">31.0 s</text>
+<text x="305.359375" y="1608.55" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">3m 12s</text>
+<text x="37.59375" y="1647.05" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">Dwani → ECE Lab</text>
+<text x="249.703125" y="1647.05" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">47.0 s</text>
+<text x="305.359375" y="1647.05" font-size="13" letter-spacing="0" font-weight="400" fill="#162e2d">3m 59s</text>
+<text x="15.59375" y="1719.4" font-size="14" letter-spacing="0" font-weight="400" fill="#526763">Classroom simulation · Approximate map and </text>
+<text x="15.59375" y="1740.4" font-size="14" letter-spacing="0" font-weight="400" fill="#526763">synthetic walking times. Paths are unverified.   </text>
+<text x="326.4375" y="1740.4" font-size="14" letter-spacing="0" font-weight="600" fill="#076957">Layout </text>
+<text x="15.59375" y="1761.4" font-size="14" letter-spacing="0" font-weight="600" fill="#076957">reference ↗</text>
+</svg>
